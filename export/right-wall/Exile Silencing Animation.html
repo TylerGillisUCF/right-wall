@@ -1,0 +1,461 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Exile = Silencing</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #e8dfc7;
+    --gold: #d4a656;
+    --muted: #8a8370;
+    --red: #c04838;
+    --ink: #1a1915;
+  }
+  html, body {
+    margin: 0; padding: 0;
+    background: var(--ink);
+    color: var(--cream);
+    font-family: "Inter", sans-serif;
+    height: 100%; overflow: hidden;
+  }
+  body {
+    display: flex; align-items: center; justify-content: center;
+  }
+  .stage {
+    position: relative;
+    width: 1600px; height: 900px;
+    background: var(--ink);
+    overflow: hidden;
+    box-shadow: 0 30px 80px rgba(0,0,0,0.7);
+  }
+
+  /* subtle film grain */
+  .stage::before {
+    content: '';
+    position: absolute; inset: 0;
+    background-image:
+      radial-gradient(ellipse at 30% 40%, rgba(212,166,86,0.06) 0%, transparent 60%),
+      radial-gradient(ellipse at 70% 70%, rgba(192,72,56,0.04) 0%, transparent 60%);
+    pointer-events: none;
+  }
+
+  /* Eyebrow */
+  .eyebrow {
+    position: absolute; top: 70px; left: 0; right: 0;
+    text-align: center;
+    font-size: 20px; font-weight: 600;
+    letter-spacing: 0.5em; color: var(--gold);
+    text-indent: 0.5em; /* offsets the trailing tracking to true-center */
+    text-transform: uppercase;
+    opacity: 0;
+    animation: eyebrowFade 10s ease-out 0.2s forwards;
+  }
+  @keyframes eyebrowFade {
+    0%   { opacity: 0; }
+    4%   { opacity: 1; }
+    90%  { opacity: 1; }
+    100% { opacity: 0; }
+  }
+
+  /* Artist name */
+  .name {
+    position: absolute;
+    top: 220px; left: 50%; transform: translateX(-50%);
+    font-family: "Playfair Display", serif;
+    font-size: 72px; font-weight: 700;
+    color: var(--cream);
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+    opacity: 0;
+  }
+  .name .status {
+    display: block;
+    font-family: "Inter", sans-serif;
+    font-size: 16px; font-weight: 600;
+    letter-spacing: 0.4em; color: var(--muted);
+    text-transform: uppercase;
+    margin-top: 14px;
+    text-align: center;
+  }
+  .final .eq .neq {
+    color: var(--gold);
+    font-style: normal;
+    font-weight: 400;
+    font-size: 160px;
+    line-height: 1;
+    transform: translateY(-6px);
+    grid-column: 2;
+  }
+
+  /* Waveform area */
+  .wave-area {
+    position: absolute;
+    left: 80px; right: 80px;
+    top: 430px; height: 240px;
+  }
+  .wave-svg {
+    width: 100%; height: 100%;
+    overflow: visible;
+  }
+
+  /* The red slice */
+  .slice {
+    position: absolute;
+    top: 410px; bottom: 200px;
+    left: 50%;
+    width: 3px;
+    background: var(--red);
+    box-shadow: 0 0 20px rgba(192,72,56,0.8), 0 0 4px var(--red);
+    transform: translateX(-50%) scaleY(0);
+    transform-origin: center center;
+    opacity: 0;
+  }
+
+  /* Counter in corner */
+  .counter {
+    position: absolute;
+    bottom: 60px; left: 80px;
+    font-family: "Inter", sans-serif;
+    font-size: 14px; font-weight: 500;
+    letter-spacing: 0.25em; color: var(--muted);
+    text-transform: uppercase;
+  }
+  .counter .num {
+    font-family: "Playfair Display", serif;
+    font-style: italic;
+    font-size: 48px; font-weight: 700;
+    color: var(--cream);
+    display: block;
+    margin-bottom: 6px;
+    letter-spacing: -0.02em;
+  }
+  .counter .num .of { color: var(--muted); font-size: 28px; }
+
+  /* Final equation */
+  .final {
+    position: absolute; inset: 0;
+    display: flex; align-items: center; justify-content: center;
+    flex-direction: column;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .final .eq {
+    font-family: "Playfair Display", serif;
+    font-size: 140px; font-weight: 700;
+    color: var(--cream);
+    line-height: 1;
+    letter-spacing: -0.02em;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: baseline;
+    gap: 40px;
+    width: 100%;
+    max-width: 1320px;
+  }
+  .final .eq .exile { text-align: right; }
+  .final .eq .silence { text-align: left; }
+  .final .eq .gold { color: var(--gold); font-style: italic; }
+  .final .eq .red { color: var(--red); }
+  .final .sub {
+    margin-top: 48px;
+    font-family: "Inter", sans-serif;
+    font-size: 18px; font-weight: 500;
+    letter-spacing: 0.4em; color: var(--muted);
+    text-transform: uppercase;
+    text-align: center;
+    max-width: 720px;
+    line-height: 2;
+  }
+
+  /* Ornament */
+  .ornament {
+    display: flex; align-items: center; justify-content: center;
+    gap: 14px; margin: 32px 0;
+  }
+  .ornament .line { height: 1px; width: 120px; background: var(--gold); }
+  .ornament .dia { width: 8px; height: 8px; background: var(--gold); transform: rotate(45deg); }
+
+  /* Replay button */
+  .replay {
+    position: absolute;
+    bottom: 30px; right: 30px;
+    background: transparent;
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    font-family: "Inter", sans-serif;
+    font-size: 12px; font-weight: 500;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    padding: 10px 18px;
+    cursor: pointer;
+    z-index: 100;
+    opacity: 0.6;
+    transition: opacity 0.2s;
+  }
+  .replay:hover { opacity: 1; }
+</style>
+</head>
+<body>
+<div class="stage" id="stage">
+
+  <div class="eyebrow">When a person is exiled, their voice remains</div>
+
+  <!-- Name will be injected here -->
+  <div class="name" id="name"></div>
+
+  <!-- Waveform -->
+  <div class="wave-area" id="waveArea">
+    <svg class="wave-svg" id="wave" viewBox="0 0 1440 240" preserveAspectRatio="none">
+      <!-- center line -->
+      <line id="centerLine" x1="0" y1="120" x2="1440" y2="120" stroke="#3a352a" stroke-width="1"/>
+      <g id="bars"></g>
+    </svg>
+  </div>
+
+  <div class="slice" id="slice"></div>
+
+  <div class="counter">
+    <span class="num" id="counterNum">01<span class="of"> / 10</span></span>
+    <span>Artists Silenced</span>
+  </div>
+
+  <!-- Final -->
+  <div class="final" id="final">
+    <div class="eq">
+      <span class="gold exile">Exile</span><span class="neq">≠</span><span class="red silence">Silence</span>
+    </div>
+    <div class="ornament">
+      <div class="line"></div><div class="dia"></div><div class="line"></div>
+    </div>
+    <div class="sub">
+      The museum endures.<br/>
+      Every scattered voice finds another room.
+    </div>
+  </div>
+
+  <button class="replay" onclick="replay()">Replay</button>
+</div>
+
+<script>
+  const ARTISTS = [
+    { name: 'Katherine Bisquet' },
+    { name: 'Tania Bruguera' },
+    { name: 'Yasser Castellanos' },
+    { name: 'Hamlet Lavastida' },
+    { name: 'Maykel Osorbo' },
+    { name: 'Luis Manuel Otero Alcántara' },
+    { name: 'Amaury Pacheco' },
+    { name: 'Afrik3reina' },
+    { name: 'Elio Rodríguez' },
+  ];
+
+  // Build waveform bars (48 bars spanning the width)
+  const NUM_BARS = 48;
+  const barsG = document.getElementById('bars');
+  const barEls = [];
+  for (let i = 0; i < NUM_BARS; i++) {
+    const rect = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+    const x = (1440 / NUM_BARS) * i + 4;
+    rect.setAttribute('x', x);
+    rect.setAttribute('y', 118);
+    rect.setAttribute('width', (1440 / NUM_BARS) - 8);
+    rect.setAttribute('height', 4);
+    rect.setAttribute('rx', 1.5);
+    rect.setAttribute('fill', '#e8dfc7');
+    barsG.appendChild(rect);
+    barEls.push(rect);
+  }
+
+  const nameEl = document.getElementById('name');
+  const counterNumEl = document.getElementById('counterNum');
+  const sliceEl = document.getElementById('slice');
+  const finalEl = document.getElementById('final');
+  const eyebrowEl = document.querySelector('.eyebrow');
+
+  let rafId = null;
+  let phase = 'idle';   // idle | speaking | cutting | silent
+  let phaseStart = 0;
+  let artistIdx = 0;
+  let runStart = 0;
+
+  function pad(n) { return n < 10 ? '0' + n : '' + n; }
+
+  // Pseudo-random but smooth values per bar
+  function barAmplitude(i, t, energy) {
+    // Multiple sine waves at different frequencies, offset per bar
+    const a = Math.sin(t * 2.2 + i * 0.34) * 0.4;
+    const b = Math.sin(t * 4.5 + i * 0.71) * 0.3;
+    const c = Math.sin(t * 1.1 + i * 0.12) * 0.3;
+    // Envelope: fade at ends
+    const env = Math.sin((i / NUM_BARS) * Math.PI);
+    return Math.max(0.08, (0.5 + a + b + c) * env) * energy;
+  }
+
+  function setBarsHeight(energy, time) {
+    for (let i = 0; i < NUM_BARS; i++) {
+      const amp = barAmplitude(i, time, energy);
+      const h = Math.max(4, amp * 220);
+      barEls[i].setAttribute('height', h);
+      barEls[i].setAttribute('y', 120 - h / 2);
+    }
+  }
+
+  function flatlineBars() {
+    for (let i = 0; i < NUM_BARS; i++) {
+      barEls[i].setAttribute('height', 3);
+      barEls[i].setAttribute('y', 118.5);
+    }
+  }
+
+  function setName(artist, opacity) {
+    nameEl.innerHTML = artist.name;
+    nameEl.style.opacity = opacity;
+  }
+
+  function runOne(idx) {
+    artistIdx = idx;
+    counterNumEl.innerHTML = pad(idx + 1) + '<span class="of"> / ' + ARTISTS.length + '</span>';
+    phase = 'speaking';
+    phaseStart = performance.now();
+    setName(ARTISTS[idx], 0);
+  }
+
+  const SPEAK_MS = 1500;
+  const CUT_MS = 150;
+  const SILENT_MS = 650;
+  const CYCLE_MS = SPEAK_MS + CUT_MS + SILENT_MS; // ~2300ms per artist
+
+  function tick(now) {
+    if (phase === 'speaking') {
+      const t = now - phaseStart;
+      const frac = Math.min(1, t / SPEAK_MS);
+
+      // Fade name in
+      const nameOp = Math.min(1, frac * 4);
+      nameEl.style.opacity = nameOp;
+
+      // Envelope: ease in, steady, ease out slightly
+      const energy = frac < 0.15
+        ? frac / 0.15
+        : frac > 0.92 ? (1 - frac) / 0.08 : 1;
+      setBarsHeight(0.9 * energy, t / 1000);
+
+      if (t >= SPEAK_MS) {
+        phase = 'cutting';
+        phaseStart = now;
+      }
+    }
+    else if (phase === 'cutting') {
+      const t = now - phaseStart;
+      const frac = Math.min(1, t / CUT_MS);
+
+      // Slice slams down
+      sliceEl.style.opacity = 1;
+      sliceEl.style.transform = 'translateX(-50%) scaleY(' + (frac * 1.05) + ')';
+
+      // Waveform collapses to flat as slice lands
+      const energy = 1 - frac;
+      setBarsHeight(0.9 * energy, t / 1000);
+
+      // Name turns muted/strikethrough feel
+      nameEl.style.filter = 'grayscale(' + frac + ') brightness(' + (1 - frac * 0.5) + ')';
+
+      if (t >= CUT_MS) {
+        phase = 'silent';
+        phaseStart = now;
+        flatlineBars();
+      }
+    }
+    else if (phase === 'silent') {
+      const t = now - phaseStart;
+      const frac = Math.min(1, t / SILENT_MS);
+
+      // Fade name + slice out
+      const op = 1 - frac;
+      nameEl.style.opacity = op;
+      sliceEl.style.opacity = op;
+      // Slight retract of slice
+      sliceEl.style.transform = 'translateX(-50%) scaleY(' + (1 - frac * 0.3) + ')';
+
+      if (t >= SILENT_MS) {
+        // Reset filter
+        nameEl.style.filter = '';
+        sliceEl.style.opacity = 0;
+        sliceEl.style.transform = 'translateX(-50%) scaleY(0)';
+
+        // Next artist or finale
+        if (artistIdx < ARTISTS.length - 1) {
+          runOne(artistIdx + 1);
+        } else {
+          phase = 'finale';
+          phaseStart = now;
+        }
+      }
+    }
+    else if (phase === 'finale') {
+      const t = now - phaseStart;
+      const frac = Math.min(1, t / 1800);
+
+      // Hide counter + eyebrow + waveform area
+      eyebrowEl.style.opacity = Math.max(0, 1 - frac * 2);
+      document.querySelector('.counter').style.opacity = Math.max(0, 1 - frac * 2);
+      document.getElementById('waveArea').style.opacity = Math.max(0, 1 - frac * 2);
+
+      // Reveal final
+      finalEl.style.opacity = Math.min(1, frac * 1.5);
+      finalEl.style.transform = 'translateY(' + (20 - 20 * Math.min(1, frac * 1.2)) + 'px)';
+
+      if (frac >= 1) {
+        phase = 'hold';
+        phaseStart = now;
+      }
+    }
+    else if (phase === 'hold') {
+      // Hold the final message for 4 seconds, then fade out and restart
+      const HOLD_MS = 4000;
+      const FADE_MS = 1000;
+      const t = now - phaseStart;
+      if (t >= HOLD_MS) {
+        const fadeFrac = Math.min(1, (t - HOLD_MS) / FADE_MS);
+        finalEl.style.opacity = 1 - fadeFrac;
+        if (fadeFrac >= 1) {
+          // Restart the loop
+          start();
+          return;
+        }
+      }
+    }
+
+    rafId = requestAnimationFrame(tick);
+  }
+
+  function start() {
+    // Reset
+    finalEl.style.opacity = 0;
+    finalEl.style.transform = 'translateY(20px)';
+    sliceEl.style.opacity = 0;
+    sliceEl.style.transform = 'translateX(-50%) scaleY(0)';
+    eyebrowEl.style.animation = 'none';
+    void eyebrowEl.offsetWidth;
+    eyebrowEl.style.animation = '';
+    document.querySelector('.counter').style.opacity = 1;
+    document.getElementById('waveArea').style.opacity = 1;
+    nameEl.style.filter = '';
+
+    flatlineBars();
+    runStart = performance.now();
+    runOne(0);
+    if (rafId) cancelAnimationFrame(rafId);
+    rafId = requestAnimationFrame(tick);
+  }
+
+  function replay() { start(); }
+
+  // Kick off after a short beat
+  setTimeout(start, 600);
+</script>
+</body>
+</html>

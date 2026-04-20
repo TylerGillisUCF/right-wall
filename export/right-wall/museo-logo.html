@@ -1,0 +1,75 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Museo de la Disidencia — logo card</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Caveat:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  html, body {
+    margin: 0; padding: 0;
+    background: transparent;
+    height: 100%; overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .logo-card {
+    width: 820px; height: 600px;
+    background: #f3ece0;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 40px 80px rgba(0,0,0,0.6), 0 0 0 1px rgba(212,166,86,0.15);
+  }
+
+  .splatter { position: absolute; pointer-events: none; mix-blend-mode: multiply; }
+  .splat-orange { left: -80px;  top: -120px;  width: 620px; transform: rotate(-8deg); opacity: 0.95; }
+  .splat-blue   { left: -60px;  bottom: -140px; width: 560px; transform: rotate(6deg); opacity: 0.9; }
+  .splat-yellow { right: -40px; top: 40px;    width: 260px; transform: rotate(12deg); opacity: 0.55; }
+
+  .logo-type {
+    position: absolute; left: 60px; top: 60px; right: 60px;
+    font-family: "Oswald", "Inter", sans-serif;
+    font-weight: 700;
+    color: #111;
+    line-height: 0.98;
+    letter-spacing: -0.015em;
+  }
+  .logo-type .l1 { font-size: 78px; }
+  .logo-type .l2 { font-size: 66px; margin-top: 8px; letter-spacing: -0.02em; }
+  .logo-type .l3 { font-size: 78px; margin-top: 8px; }
+
+  .signature {
+    position: absolute;
+    font-family: "Caveat", cursive;
+    font-weight: 500;
+    color: #1a1a1a;
+    transform: rotate(-4deg);
+    right: 70px; bottom: 45px;
+    text-align: right;
+    line-height: 1.1;
+  }
+  .signature .l1 { font-size: 28px; }
+  .signature .l2 { font-size: 28px; margin-top: -2px; }
+  .signature .l3 { font-size: 28px; margin-top: -2px; }
+</style>
+</head>
+<body>
+  <div class="logo-card">
+    <img class="splatter splat-orange" src="refs/splat-orange.png" alt=""/>
+    <img class="splatter splat-blue"   src="refs/splat-blue.png"   alt=""/>
+    <img class="splatter splat-yellow" src="refs/splat-yellow.png" alt=""/>
+
+    <div class="logo-type">
+      <div class="l1">MUSEO</div>
+      <div class="l2">DE&nbsp;LA&nbsp;DISIDENCIA</div>
+      <div class="l3">EN&nbsp;CUBA</div>
+    </div>
+
+    <div class="signature">
+      <div class="l1">Museo de la</div>
+      <div class="l2">Disidencia</div>
+      <div class="l3">de Cuba</div>
+    </div>
+  </div>
+</body>
+</html>
